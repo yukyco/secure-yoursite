@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="ja" class=""><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webサイトの運用・保守サポート｜Prompt Creator</title>
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100;300&amp;display=swap">
+<style>
+:root{--ink:#203651;--blue:#0956b3;--deep:#123d61;--mint:#b8dcd6;--orange:#ff9050;--header-h:68px}
+*{box-sizing:border-box}
+html{scroll-padding-top:0}
+body{margin:0;color:var(--ink);font-family:"Noto Sans JP",sans-serif;font-weight:100;font-size:24px;line-height:1.65}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,strong,b{font-weight:700}
+h2{font-size:44px;line-height:1.4;letter-spacing:.025em}
+h3{font-size:26px;line-height:1.5}
+a{color:#2874c8;text-underline-offset:4px;overflow-wrap:anywhere}
+button{font:inherit}
+img{display:block;max-width:100%;height:auto}
+svg{flex-shrink:0}
+a,button{-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid #e87735;outline-offset:5px}
+[hidden]{display:none!important}
+section{position:relative;isolation:isolate;scroll-margin-top:calc(var(--header-h) + 16px)}
+.container{position:relative;width:min(100% - 136px,1128px);margin:auto}
+.center{text-align:center}
+.blue{color:var(--blue)}
+.title-line:after{content:"";display:block;width:72px;height:4px;margin:18px auto 24px;background:#92c5c0}
+.lead{margin:24px auto 30px;line-height:1.65}
+.tag{display:table;margin:0 auto 12px;padding:4px 33px;border:1px solid #90b9eb;border-radius:40px;color:var(--blue);background:#e4f1fe;font-size:23px;font-weight:700;letter-spacing:.03em}
+.panel{background:rgba(255,255,255,.94);border-radius:20px;box-shadow:0 2px 9px #17496a0b}
+.icon{width:64px;height:64px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.icon-bg{width:100px;height:100px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#edf6ff,#dfedff);color:var(--blue);display:flex;align-items:center;justify-content:center;margin:0 auto 8px}
+.icon-bg.mint{color:#65a79b;background:radial-gradient(circle at 35% 30%,#eaf6f3,#dbefea)}
+.check{display:flex;align-items:center;justify-content:center;flex:none;width:51px;height:51px;border-radius:50%;background:linear-gradient(110deg,#cee6e0,#acd8d0);color:var(--deep)}
+.check .icon{width:32px;height:32px;stroke-width:4}
+.note{font-size:18px;line-height:1.7}
+.site-header{position:sticky;top:0;z-index:100;background:#f8fcfffa;border-bottom:1px solid #d5e6ed;box-shadow:0 2px 10px #153c5c0d}
+.desktop-nav{max-width:1160px;margin:auto;min-height:68px;display:flex;align-items:center;justify-content:center;gap:24px;padding:10px 20px;font-size:16px;font-weight:700}
+.desktop-nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;color:var(--deep);white-space:nowrap}
+.desktop-nav a:last-child{background:#ff8d58;color:white;padding:4px 22px;border-radius:28px}
+.menu-button,.mobile-menu{display:none}
+
+.hero{min-height:899px;background:linear-gradient(105deg,#082440 0%,#0e1c30 28%,#344d8b 55%,#316ba3 76%,#0b1d36 100%);color:white;text-align:center;overflow:hidden;border-radius:0 0 50% 50% / 0 0 3% 3%}
+.hero-art{position:absolute;z-index:-1;inset:0;width:min(100%,1264px);height:899px;margin:auto;pointer-events:none}
+.hero-art img{position:absolute}
+.hero-top{top:0;left:0;width:100%;mask-image:linear-gradient(#000 70%,transparent)}
+.hero-left{top:0;left:0;width:22.943%;mask-image:linear-gradient(90deg,#000 70%,transparent)}
+.hero-bottom{top:820px;left:0;width:18.987%;mask-image:linear-gradient(90deg,#000 70%,transparent)}
+.hero-right{top:0;right:0;width:19.304%;mask-image:linear-gradient(270deg,#000 70%,transparent),linear-gradient(#000 80%,transparent);mask-composite:intersect}
+.hero-content{max-width:1000px;margin:auto;padding:115px 24px 24px}
+.hero-tag{display:table;margin:0 auto 26px;padding:7px 40px 9px;background:#cce7ffed;color:#0954a9;border-radius:40px;font-size:28px;line-height:1.6;font-weight:700}
+.hero h1{font-size:56px;line-height:1.4;letter-spacing:.025em;text-shadow:0 3px 8px #10264570}
+.hero h1 em{font-style:normal;color:#ff9d55}
+.hero-description{font-size:25px;font-weight:700;line-height:1.65;margin:27px 0 32px}
+.cta{display:flex;align-items:center;justify-content:center;gap:28px;width:fit-content;max-width:100%;min-height:88px;padding:15px 44px;border-radius:60px;background:linear-gradient(110deg,#ff9278,#fa7657);color:white;text-decoration:none;font-weight:700;line-height:1.5;text-align:center;box-shadow:0 5px 14px #d47c4225}
+.hero .cta{margin:auto;min-height:98px;background:linear-gradient(105deg,#f69551,#fa914b);font-size:32px;padding:16px 80px}
+.cta .icon{width:34px;height:34px}
+.hero-note{margin-top:27px;font-size:20px;line-height:1.65}
+
+.worries{min-height:970px;padding:67px 0 30px;background:#f8fcff}
+.worries:before,.audience:before,.aftercare:before{content:"";position:absolute;z-index:-1;top:0;left:0;width:108px;height:205px;background:#e9f7fc;border-radius:0 0 100% 0}
+.worries h2{font-size:42px}
+.worries .lead{margin:28px 0;font-size:23px}
+.worry-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.worry{grid-column:span 2;padding:18px 20px 24px;border:1px solid #e8f3fc;border-radius:15px;background:#fff;box-shadow:0 1px 9px #83b5e923;text-align:center;min-height:299px;font-size:26px;font-weight:700;line-height:1.45;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.worry:nth-child(n+4){grid-column:span 3;min-height:305px;padding-top:24px}
+.worry p{margin-top:1px}
+
+.risk{min-height:732px;background:#e9f5ff;padding:43px 0 49px;overflow:hidden}
+.risk .container{position:static}
+.risk h2{position:relative;z-index:2;margin-bottom:28px}
+.risk .copy{position:relative;z-index:2;width:535px;max-width:49%;font-size:23px;line-height:1.55;letter-spacing:.025em}
+.copy p+p{margin-top:28px}
+.risk-photo{position:absolute;z-index:-1;right:max(0px,calc((100vw - 1264px)/2));bottom:8px;width:min(51.35%,649px);mask-image:linear-gradient(90deg,transparent,#000 15%)}
+.stance{min-height:562px;background:#f8fbfd;padding:50px 0 30px;overflow:hidden}
+.side-art{position:absolute;z-index:-1;inset:0;max-width:1264px;margin:auto;pointer-events:none}
+.side-art img{position:absolute;top:0;height:100%;width:auto;max-width:30%;object-fit:cover}
+.side-art .left{left:0;mask-image:linear-gradient(90deg,#000,transparent)}
+.side-art .right{right:0;mask-image:linear-gradient(270deg,#000,transparent)}
+.stance h2{margin:21px 0 24px;font-size:42px}
+.stance .copy{font-size:22px;line-height:1.6;text-align:center}
+.stance .copy p+p{margin-top:18px}
+
+.support{min-height:629px;background:#eff9f6;padding:52px 0}
+.support .container{width:min(100% - 76px,1188px)}
+.support h2{font-size:42px;letter-spacing:0}
+.support .lead{margin:17px 0 28px;font-size:23px}
+.three-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.support-card{border:1px solid #dff0eb;border-radius:15px;background:white;padding:18px 31px 28px;box-shadow:0 1px 8px #6db2a018;min-height:378px}
+.support-card h3{text-align:center;font-size:24px;line-height:1.5;margin:10px -10px 15px}
+.support-card p{font-size:23px;line-height:1.45}
+
+.audience{min-height:713px;padding:28px 0 36px;background:#f2fafb}
+.audience .container{width:min(100% - 120px,1144px)}
+.audience h2,.recovery h2,.pricing h2,.flow h2,.aftercare h2{color:var(--deep)}
+.audience h2{font-size:46px;line-height:1.3}
+.audience .lead{font-size:23px;margin:20px 0 25px}
+.checklist{list-style:none;margin:0;padding:12px 36px;background:#ffffffed;border-radius:20px;box-shadow:0 1px 9px #72b6c014}
+.checklist li{display:flex;align-items:center;gap:28px;padding:15px 8px;min-height:81px}
+.checklist li+li{border-top:1px solid #e1eeee}
+.checklist li p{font-size:24px;line-height:1.5}
+
+.recovery{min-height:872px;background:#e3f1fb;padding:63px 0 50px;overflow:hidden}
+.recovery-photo{position:absolute;z-index:-1;right:max(0px,calc((100vw - 1264px)/2));top:10px;width:min(23.26%,294px);mask-image:linear-gradient(90deg,transparent,#000 25%)}
+.recovery .tag{margin:0 0 21px;background:#5288b2;color:white;border:0;padding:5px 35px}
+.recovery h2{font-size:50px;line-height:1.3;margin-bottom:21px}
+.recovery .copy{font-size:23px;line-height:1.6;max-width:920px}
+.recovery .copy p+p{margin-top:24px}
+.recovery .checklist{margin-top:28px;padding:10px 29px}
+.recovery .check{background:linear-gradient(110deg,#6699be,#3977a7);color:white}
+.recovery .checklist p{font-weight:700}
+
+.pricing{min-height:736px;background:#f6fbfd;padding:43px 0 36px}
+.pricing .lead{margin:24px 0 31px}
+.pricing .title-line:after{background:#467eab}
+.plan{overflow:hidden}
+.plan h3{font-size:32px;background:linear-gradient(110deg,#c4e3dc,#acd4d0);color:var(--deep);text-align:center;padding:15px}
+.plan-main{display:grid;grid-template-columns:46% 54%;padding:35px 30px 30px;align-items:center}
+.price{text-align:center;border-right:1px solid #deebee;line-height:1.2;white-space:nowrap}
+.price-label{font-size:36px;margin-bottom:4px}
+.price strong{font-size:100px;letter-spacing:-.04em;color:#ff7a54}
+.price .yen{font-size:44px;color:#ff7a54;font-weight:700}
+.price small{font-size:22px;color:#ff7a54;font-weight:700}
+.plan-list{list-style:none;margin:0;padding:0 0 0 40px;font-size:22px;line-height:1.55}
+.plan-list li{display:flex;gap:18px;align-items:flex-start}
+.plan-list li+li{margin-top:12px}
+.plan-list .check{width:37px;height:37px}
+.plan-list .icon{width:25px;height:25px}
+.payments{display:flex;align-items:center;justify-content:space-around;gap:20px;background:#edf5fc;margin:0 28px 25px;padding:26px 27px;border-radius:14px;color:var(--deep);font-size:23px;font-weight:700}
+.payment-title{white-space:nowrap}
+.payment-stripe{border-left:1px solid #88a7c1;border-right:1px solid #88a7c1;padding:0 42px}
+.payment-stripe img{width:146px}
+.card-brands{display:flex;align-items:center;gap:23px}
+.card-brands img{width:auto;height:49px;object-fit:contain}
+.bank{display:flex;align-items:center;gap:15px;border-left:1px solid #88a7c1;padding-left:35px;white-space:nowrap}
+.bank .icon{width:54px;height:54px;color:#5488b2}
+.pricing .note{margin-top:10px}
+
+.flow{min-height:811px;background:#e8f5fc;padding:46px 0 22px}
+.flow .title-line:after{background:#80c4d1}
+.flow .lead{margin:23px 0 64px}
+.steps{gap:50px}
+.step{position:relative;padding:72px 32px 31px;min-height:393px;text-align:center}
+.step:not(:last-child):after{content:"";position:absolute;width:24px;height:24px;border-top:3px solid #229bc2;border-right:3px solid #229bc2;transform:rotate(45deg);right:-36px;top:102px}
+.step-number{position:absolute;width:94px;height:94px;top:-42px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(110deg,#ffb18e,#ff9e76);border-radius:50%;color:white;font-weight:700;font-size:20px;line-height:1.1}
+.step-number b{font-size:44px}
+.step>.icon{width:80px;height:80px;color:#6298be;margin:0 auto 18px}
+.step h3{font-size:25px;color:var(--deep);margin-bottom:21px;white-space:nowrap}
+.step p{text-align:left;font-size:23px;line-height:1.55}
+.notice{display:flex;align-items:center;gap:30px;border-radius:16px;background:#dfedf77a;padding:20px 36px;margin-top:20px;color:#2c5b7a;font-size:23px}
+.notice-mark{display:flex;justify-content:center;align-items:center;flex:none;width:54px;height:54px;border-radius:50%;background:#259bc1;color:white;font-size:39px;font-weight:700;line-height:1}
+.notice p{flex:1;text-align:center;line-height:1.7}
+
+.aftercare{min-height:660px;background:#eff9f6;padding:53px 0 55px}
+.aftercare .lead{margin:23px 0 26px}
+.aftercare-panel{padding:25px 28px 26px}
+.aftercare-main{display:grid;grid-template-columns:235px 1fr;gap:30px;align-items:center}
+.headset{width:213px;height:213px;background:#e3f3ee;color:#08758a;margin:0 auto}
+.headset .icon{width:130px;height:130px;stroke-width:2}
+.aftercare-main p{font-size:24px;line-height:1.6}
+.aftercare-main p+p{margin-top:14px}
+.orange{color:#ff8a4e;font-size:34px;font-weight:700}
+.aftercare .notice{background:#eaf7f4;color:#589e9c;margin-top:26px;padding:14px 23px;gap:15px;font-size:22px}
+.aftercare .notice-mark{background:#78b5b1}
+
+.operator{min-height:484px;background:#f4fbfe;padding:44px 0 38px;overflow:hidden}
+.operator h2,.faq h2,.consult h2{color:#132e53;font-size:48px}
+.operator .title-line:after,.faq .title-line:after,.consult .title-line:after{background:#4b7699;height:3px}
+.operator .lead{margin:19px 0 32px;color:#53647d;line-height:1.5}
+.operator-plant{position:absolute;z-index:-1;right:max(0px,calc((100vw - 1264px)/2));bottom:0;width:min(10.92%,138px);mask-image:linear-gradient(90deg,transparent,#000 25%)}
+.operator-table{width:min(100% - 40px,988px);margin:auto;border:1px solid #ccdae5;border-radius:15px;overflow:hidden;background:#ffffffeb}
+.operator-row{display:grid;grid-template-columns:292px 1fr;min-height:92px}
+.operator-row+div{border-top:1px solid #bfd0dd}
+.operator-row dt{background:#e7eff5;font-weight:700;padding:25px 43px;white-space:nowrap}
+.operator-row dd{margin:0;padding:25px 42px}
+.external{display:inline-block;vertical-align:-.12em;width:22px;height:22px;margin-left:8px;stroke-width:2}
+
+.faq{min-height:1133px;background:#f8f7f4;padding:48px 0 34px;overflow:hidden}
+.faq .container{width:min(100% - 158px,1106px)}
+.faq .lead{margin:23px 0 33px;color:#53647d}
+.faq-plant{position:absolute;left:max(0px,calc((100vw - 1264px)/2));top:25px;z-index:-1;width:min(6.18%,78px);mask-image:linear-gradient(90deg,#000,transparent)}
+.faq-list{display:grid;gap:20px}
+.faq-item{background:#fffffff2;border-radius:22px;padding:22px 30px}
+.faq-item h3,.faq-item p{display:flex;gap:27px;align-items:flex-start}
+.faq-item h3{font-size:29px;align-items:center;line-height:1.5}
+.faq-item p{font-size:24px;color:#53617a;line-height:1.5;margin-top:12px}
+.qa-label{width:58px;height:58px;display:flex;align-items:center;justify-content:center;flex:none;border-radius:50%;font-size:32px;font-weight:700;color:white;background:linear-gradient(100deg,#ff8466,#f66e55)}
+.answer{width:56px;height:56px;background:linear-gradient(110deg,#a8bfd0,#8da6bb)}
+.qa-copy{flex:1;padding:8px 0}
+
+.consult{min-height:687px;padding:49px 0 45px;background:#eef8f3;overflow:hidden}
+.consult .container{width:min(100% - 160px,1104px)}
+.consult h2{font-size:46px;letter-spacing:0}
+.consult .lead{margin:20px 0 27px;color:#53647d;font-size:23px}
+.consult-grid{display:grid;grid-template-columns:1fr 1.02fr;gap:26px;align-items:center}
+.consult-copy{font-size:20px;line-height:1.8}
+.consult-info{background:#ffffffed;border:1px solid #e4efec;border-radius:17px;padding:6px 23px;font-size:18px}
+.consult-row{display:grid;grid-template-columns:49px 128px 1fr;gap:13px;align-items:center;min-height:65px}
+.consult-row+.consult-row{border-top:1px solid #e2e9ef}
+.consult-row .icon-bg{height:49px;width:49px;margin:0;background:#dcefe5;color:#4e7882}
+.consult-row .icon{width:28px;height:28px}
+.consult-label{color:#5b6881}
+.consult-value{line-height:1.4;overflow-wrap:anywhere}
+.consult-price{color:#fc7658;font-size:28px;font-weight:700;white-space:nowrap}
+.consult-price small{font-size:21px}
+.consult-row a{font-size:17px;letter-spacing:-.03em}
+.consult .cta{margin:32px auto 23px;min-width:665px;font-size:28px;border:1px solid #ffba9f}
+.consult .note{text-align:center;color:#5c6f82;font-size:17px;line-height:1.7}
+.consult-plant,.consult-laptop{position:absolute;z-index:-1;bottom:0;pointer-events:none}
+.consult-plant{left:max(0px,calc((100vw - 1264px)/2));width:min(12.27%,155px);mask-image:linear-gradient(90deg,#000,transparent)}
+.consult-laptop{right:max(0px,calc((100vw - 1264px)/2));width:min(20.1%,254px);mask-image:linear-gradient(270deg,#000,transparent)}
+
+@media(min-width:1400px){
+.hero-art{max-width:1400px;width:100%}
+.hero-left,.hero-right{height:789px;width:auto}
+.hero-left{object-fit:cover}
+.hero-top{width:100%}
+}
+
+@media(max-width:1099px){
+:root{--header-h:0px}
+body{font-size:20px}
+h2,.worries h2,.stance h2,.support h2,.audience h2,.operator h2,.faq h2,.consult h2{font-size:36px}
+.container,.audience .container,.support .container,.faq .container,.consult .container{width:calc(100% - 56px)}
+.site-header{position:static}
+.desktop-nav{flex-wrap:wrap;gap:4px 20px;font-size:16px}
+.js .site-header{display:none}
+.js .menu-button{display:flex;align-items:center;justify-content:center;gap:9px;position:fixed;z-index:201;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));border:1px solid #d4e8f7;background:#125394;color:white;border-radius:30px;min-height:54px;padding:10px 20px;box-shadow:0 4px 20px #153e6040;font-size:16px;font-weight:700}
+.menu-button .icon{width:23px;height:23px}
+.js .mobile-menu{display:block;position:fixed;z-index:200;right:max(16px,env(safe-area-inset-right));bottom:calc(84px + env(safe-area-inset-bottom));width:min(340px,calc(100vw - 32px));max-height:calc(100dvh - 110px - env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;background:#f7fcff;border:1px solid #c4dce9;border-radius:17px;padding:10px 16px;box-shadow:0 7px 35px #12355238}
+.mobile-menu a{display:flex;align-items:center;min-height:48px;padding:9px 12px;font-size:17px;font-weight:700;text-decoration:none;color:var(--deep)}
+.mobile-menu a+a{border-top:1px solid #deebef}
+.mobile-menu a:last-child{color:#bd572c}
+.hero-content{padding-top:85px}
+.hero{min-height:850px}
+.hero h1{font-size:48px}
+.hero-tag{font-size:24px}
+.hero-description{font-size:22px}
+.hero .cta{font-size:27px;padding:15px 48px}
+.hero-note{font-size:18px}
+.worries,.risk,.stance,.support,.audience,.recovery,.pricing,.flow,.aftercare,.operator,.faq,.consult{min-height:0;padding-top:48px;padding-bottom:48px}
+.worry{padding:20px 12px;font-size:21px;min-height:285px}
+.worry:nth-child(n+4){min-height:265px}
+.worry br{display:none}
+.worry p{max-width:22em}
+.risk .copy{font-size:20px;width:49%}
+.risk-photo{bottom:30px}
+.stance .copy{font-size:20px}
+.support-card{padding:20px;min-height:0}
+.support-card h3{font-size:21px}
+.support-card p{font-size:20px}
+.checklist{padding:10px 24px}
+.checklist li p{font-size:21px}
+.recovery h2{font-size:42px}
+.recovery .copy{font-size:21px;max-width:85%}
+.recovery .copy br{display:none}
+.plan-main{grid-template-columns:42% 58%;padding:27px 20px}
+.price strong{font-size:72px}
+.price .yen{font-size:30px}
+.price small{font-size:17px}
+.price-label{font-size:29px}
+.plan-list{font-size:19px;padding-left:24px}
+.payments{gap:14px;padding:20px 15px;flex-wrap:wrap;font-size:20px}
+.payment-stripe{padding:0 22px}
+.card-brands{gap:12px}
+.bank{padding-left:18px}
+.steps{gap:26px}
+.step{padding:70px 20px 24px;min-height:0}
+.step:not(:last-child):after{width:16px;height:16px;right:-20px}
+.step h3{font-size:21px;white-space:normal}
+.step p{font-size:20px}
+.notice{font-size:20px;gap:20px;padding:20px}
+.aftercare-main{grid-template-columns:170px 1fr;gap:25px}
+.headset{width:165px;height:165px}
+.headset .icon{width:105px;height:105px}
+.aftercare-main p{font-size:21px}
+.aftercare .notice{font-size:19px}
+.operator-table{width:100%}
+.operator-row{grid-template-columns:240px 1fr}
+.operator-row dt,.operator-row dd{padding:24px}
+.faq-item h3{font-size:25px}
+.faq-item p{font-size:21px}
+.faq-item{padding:22px}
+.consult-grid{grid-template-columns:1fr}
+.consult-copy{font-size:20px;text-align:center}
+.consult-info{width:100%;max-width:650px;margin:auto;padding:8px 24px}
+.consult-row{grid-template-columns:49px 135px 1fr}
+.consult .cta{min-width:0;width:min(100%,665px)}
+.consult{padding-bottom:110px}
+.consult .note br{display:none}
+}
+
+@media(max-width:699px){
+body{font-size:17px;line-height:1.75}
+h2,.worries h2,.stance h2,.support h2,.audience h2,.recovery h2,.operator h2,.faq h2,.consult h2{font-size:28px;line-height:1.5;letter-spacing:0}
+.container,.audience .container,.support .container,.faq .container,.consult .container{width:calc(100% - 36px)}
+.tag{font-size:17px;padding:5px 20px}
+.lead,.worries .lead,.support .lead,.audience .lead,.consult .lead{font-size:17px!important;margin:20px 0 25px}
+.lead br,.stance .copy br{display:none}
+.hero{min-height:0;border-radius:0 0 50% 50% / 0 0 1.5% 1.5%}
+.hero-content{padding:56px 18px 42px}
+.hero-tag{font-size:16px;padding:9px 18px;margin-bottom:25px}
+.hero h1{font-size:clamp(26px,6.8vw,43px);line-height:1.65;letter-spacing:0}
+.hero h1 em{white-space:nowrap}
+.hero-description{font-size:17px;line-height:1.8;margin:24px auto;max-width:30em}
+.hero-description br{display:none}
+.hero .cta{width:100%;font-size:20px;min-height:72px;padding:16px 20px;gap:14px}
+.hero-note{font-size:13px;margin-top:22px}
+.hero-note br{display:none}
+.hero-art{height:100%;opacity:.7}
+.hero-left{width:45%;top:0;mask-image:linear-gradient(90deg,#000 70%,transparent),linear-gradient(#000 80%,transparent);mask-composite:intersect}
+.hero-right{width:35%;top:0}
+.hero-top{min-height:80px;object-fit:cover}
+.hero-bottom{display:none}
+.worries,.risk,.stance,.support,.audience,.recovery,.pricing,.flow,.aftercare,.operator,.faq,.consult{padding-top:40px;padding-bottom:40px}
+.worry-grid,.three-grid{grid-template-columns:1fr;gap:18px}
+.worry,.worry:nth-child(n+4){grid-column:auto;min-height:0;padding:22px 20px;font-size:20px}
+.icon-bg{width:84px;height:84px}
+.icon-bg .icon{width:55px;height:55px}
+.worry p{max-width:22em}
+.worries h2 br{display:none}
+.risk .copy{max-width:none;width:100%;font-size:18px}
+.risk-photo{position:relative;right:auto;bottom:auto;width:calc(100% + 36px);max-width:none;margin:25px -18px -40px;mask-image:linear-gradient(180deg,transparent,#000 12%);z-index:0}
+.risk .copy p+p{margin-top:20px}
+.risk .container{position:relative}
+.risk h2{margin-bottom:24px}
+.stance .copy{font-size:18px;text-align:left}
+.side-art{opacity:.45}
+.side-art img{max-width:35%}
+.stance h2 br,.support h2 br{display:none}
+.support-card{padding:24px}
+.support-card h3{font-size:22px}
+.support-card p{font-size:18px;line-height:1.7}
+.audience h2 br{display:none}
+.checklist{padding:8px 15px;border-radius:16px}
+.checklist li{padding:17px 0;gap:14px;align-items:flex-start}
+.checklist li p{font-size:18px}
+.check{width:36px;height:36px}
+.check .icon{width:24px;height:24px}
+.recovery .tag{font-size:17px;padding:6px 20px}
+.recovery h2{font-size:30px}
+.recovery .copy{max-width:100%;font-size:18px}
+.recovery-photo{opacity:.22;width:45%;top:10px}
+.recovery .checklist{padding:8px 15px}
+.recovery .checklist li p{font-size:18px}
+.plan h3{font-size:22px;padding:17px 12px}
+.plan-main{grid-template-columns:1fr;padding:24px 18px;gap:24px}
+.price{border-right:0;border-bottom:1px solid #deebee;padding-bottom:23px}
+.price-label{font-size:28px}
+.price strong{font-size:clamp(60px,20vw,78px)}
+.price .yen{font-size:clamp(24px,7vw,32px)}
+.price small{font-size:clamp(13px,3.8vw,18px)}
+.plan-list{font-size:18px;padding:0}
+.plan-list li{gap:12px}
+.plan-list .check{width:29px;height:29px}
+.plan-list .icon{width:20px;height:20px}
+.payments{margin:0 14px 20px;padding:18px 12px;gap:15px}
+.payment-title{width:100%;text-align:center}
+.payment-stripe{border:0;padding:0;width:100%}
+.payment-stripe img{width:130px;margin:auto}
+.card-brands{gap:17px;justify-content:center;width:100%}
+.card-brands img{height:41px;max-width:27%}
+.bank{border:0;padding:0}
+.bank .icon{width:43px;height:43px}
+.pricing .note{font-size:14px}
+.flow .lead{margin-bottom:65px}
+.steps{gap:70px}
+.step{padding:68px 25px 28px}
+.step h3{font-size:23px}
+.step p{font-size:18px}
+.step:not(:last-child):after{width:22px;height:22px;right:auto;left:calc(50% - 12px);top:auto;bottom:-38px;transform:rotate(135deg)}
+.notice{padding:18px 16px;gap:12px;font-size:17px;align-items:flex-start;margin-top:24px}
+.notice-mark{width:34px;height:34px;font-size:26px}
+.notice p{text-align:left;line-height:1.7}
+.notice br{display:none}
+.aftercare-panel{padding:23px 18px}
+.aftercare-main{grid-template-columns:1fr;gap:23px}
+.headset{width:130px;height:130px}
+.headset .icon{width:85px;height:85px}
+.aftercare-main p{font-size:18px}
+.aftercare-main p br{display:none}
+.orange{font-size:26px}
+.aftercare .notice{font-size:16px;padding:15px 12px;gap:10px}
+.operator-row{display:block;min-height:0}
+.operator-row dt,.operator-row dd{padding:15px 18px;font-size:18px}
+.operator-row dt{white-space:normal}
+.operator-row dd{overflow-wrap:anywhere}
+.operator-plant{opacity:.45;width:25%}
+.faq-item{padding:20px 16px;border-radius:17px}
+.faq-item h3,.faq-item p{gap:12px}
+.faq-item h3{font-size:20px;align-items:flex-start}
+.faq-item p{font-size:17px;margin-top:16px}
+.qa-label,.answer{width:36px;height:36px;font-size:23px}
+.qa-copy{padding:1px 0}
+.faq-plant{width:12%;opacity:.5}
+.consult-copy{font-size:17px;text-align:left}
+.consult-copy br{display:none}
+.consult-grid{gap:22px}
+.consult-info{padding:6px 14px;font-size:16px}
+.consult-row{grid-template-columns:39px 1fr;gap:6px 12px;padding:12px 0}
+.consult-row .icon-bg{width:39px;height:39px;grid-row:span 2}
+.consult-row .icon{width:24px;height:24px}
+.consult-label{font-size:15px}
+.consult-value{grid-column:2;min-width:0}
+.consult-row a{font-size:15px}
+.consult-price{font-size:27px}
+.consult-price small{font-size:18px}
+.consult .cta{font-size:20px;gap:12px;padding:18px 20px;min-height:78px;margin-top:26px}
+.consult .cta>.icon:first-child{width:27px;height:27px}
+.consult .cta>.icon:last-child{width:20px;height:20px}
+.consult .note{font-size:13px}
+.consult{padding-bottom:110px}
+.consult-plant{width:23%;opacity:.6}
+.consult-laptop{width:34%;opacity:.6}
+}
+
+@media(prefers-reduced-motion:reduce){
+*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<!--
+原寸画像13枚（幅1264px、仮想キャンバス高9888px）を番号順に構成。
+写真は文字を含まない範囲で切り出し、CSSの背景色とマスクで接続。
+端末内の警告文と決済ブランドの文字は画像に保持。
+お問い合わせは原画像に記載されたURLを使用。
+指定のない決済フォームや送信処理は追加していません。
+
+確認済み：
+JSON構文・座標・素材数、画像KEYとidとリンク先、PC/モバイルの共通ナビゲーション。
+JSONと同条件の確認用画像で1264・768・390・320・1600pxのページ横はみ出しを検査。
+PCの追従とアンカー停止位置、メニュー開閉・外側操作・Escape・選択後のフォーカス、
+1099/1100pxの切替とフォーカス、320×420pxのメニュー領域、
+JS無効時のナビゲーションを確認。
+
+環境制約によりGoogle Fontsのネットワーク取得・適用後の厳密な画像比較、
+実機固有の描画、ブラウザー履歴の戻る/進む、外部お問い合わせ先の応答、
+サーバー置換後の実表示は未確認。確認用ブラウザーでは代替フォントを使用。
+-->
+
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden">
+<defs>
+<symbol id="i-check" viewBox="0 0 64 64">
+<path d="m13 32 12 12 27-28"></path>
+</symbol>
+<symbol id="i-mail" viewBox="0 0 64 64">
+<rect x="8" y="14" width="48" height="36" rx="1"></rect>
+<path d="m9 15 23 22 23-22M9 49l17-17m12 0 17 17"></path>
+</symbol>
+<symbol id="i-gear" viewBox="0 0 64 64">
+<path d="m26 7 12 0 2 8 7 4 8-2 5 10-6 6v8l6 6-6 10-8-2-7 4-2 8H25l-2-8-7-4-8 2-5-10 6-6v-8l-6-6 6-10 8 2 7-4z" transform="translate(4 0) scale(.87)"></path>
+<circle cx="32" cy="32" r="11"></circle>
+</symbol>
+<symbol id="i-database" viewBox="0 0 64 64">
+<ellipse cx="29" cy="13" rx="19" ry="7"></ellipse>
+<path d="M10 13v29c0 10 38 10 38 0V13M10 23c0 10 38 10 38 0M10 33c0 8 20 10 29 6"></path>
+<circle cx="47" cy="46" r="11"></circle>
+<path d="m42 46 4 4 7-9"></path>
+</symbol>
+<symbol id="i-shield" viewBox="0 0 64 64">
+<path d="M32 5c8 6 15 8 23 9v20c0 12-12 20-23 26C21 54 9 46 9 34V14c8-1 15-3 23-9Z"></path>
+<path d="M32 20v18m0 9v1"></path>
+</symbol>
+<symbol id="i-yen" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="26"></circle>
+<path d="m22 18 10 16 10-16M22 34h20M22 41h20M32 34v17"></path>
+</symbol>
+<symbol id="i-shield-check" viewBox="0 0 64 64">
+<path d="M32 5c8 6 15 8 23 9v20c0 12-12 20-23 26C21 54 9 46 9 34V14c8-1 15-3 23-9Z"></path>
+<path d="m22 33 7 7 15-18"></path>
+</symbol>
+<symbol id="i-cloud" viewBox="0 0 64 64">
+<path d="M16 50h34a11 11 0 0 0 2-22 13 13 0 0 0-21-12 14 14 0 0 0-23 13 11 11 0 0 0 8 21Z"></path>
+</symbol>
+<symbol id="i-mail-gear" viewBox="0 0 64 64">
+<rect x="6" y="10" width="36" height="27"></rect>
+<path d="m6 10 18 15 18-15M7 36l13-15m8 0 9 11M44 33l4-5 5 3-1 6 4 3 6 1v6l-6 2-3 4-1 6h-6l-2-6-4-3-6-1v-6l6-2 4-3z"></path>
+<circle cx="46" cy="44" r="5"></circle>
+</symbol>
+<symbol id="i-card" viewBox="0 0 64 64">
+<rect x="5" y="12" width="54" height="39" rx="3"></rect>
+<path d="M5 22h54M5 27h54M13 44h4m4 0h4"></path>
+<rect x="42" y="40" width="8" height="5" rx="1"></rect>
+</symbol>
+<symbol id="i-chat" viewBox="0 0 64 64">
+<path d="M48 25c0 12-13 19-28 15L10 46l3-10C-1 21 11 6 29 8c11 0 19 7 19 17Z"></path>
+<path d="M49 21c18 1 18 21 7 27l2 10-10-7c-12 2-21-2-23-10"></path>
+<circle cx="19" cy="24" r="1"></circle>
+<circle cx="28" cy="24" r="1"></circle>
+<circle cx="37" cy="24" r="1"></circle>
+</symbol>
+<symbol id="i-document" viewBox="0 0 64 64">
+<path d="M41 5H10v54h39V44M41 5v13h13L41 5ZM18 26h24M18 36h14M18 46h7M34 50l3-10 20-21 5 5-20 22-8 4ZM37 40l5 6"></path>
+</symbol>
+<symbol id="i-headset" viewBox="0 0 64 64">
+<path d="M11 34V24a21 21 0 0 1 42 0v20c0 13-10 15-19 15"></path>
+<path d="M12 30C1 30 1 46 12 46Zm40 0c11 0 11 16 0 16Z"></path>
+<rect x="28" y="55" width="9" height="6" rx="3"></rect>
+</symbol>
+<symbol id="i-bank" viewBox="0 0 64 64">
+<path d="m4 19 28-13 28 13H4ZM7 56h50M10 51h44M15 25v20m7-20v20m20-20v20m7-20v20M12 25h13M39 25h13M12 47h13M39 47h13"></path>
+</symbol>
+<symbol id="i-external" viewBox="0 0 64 64">
+<path d="M37 8h19v19M56 8 28 36M28 10H10v44h44V36"></path>
+</symbol>
+<symbol id="i-arrow" viewBox="0 0 64 64">
+<path d="M32 6v49M19 42l13 13 13-13"></path>
+</symbol>
+<symbol id="i-menu" viewBox="0 0 64 64">
+<path d="M10 16h44M10 32h44M10 48h44"></path>
+</symbol>
+<symbol id="i-close" viewBox="0 0 64 64">
+<path d="m14 14 36 36m0-36L14 50"></path>
+</symbol>
+</defs>
+</svg>
+
+<header class="site-header" data-lp-block-id="bmw6x25dh13822">
+<nav class="desktop-nav" aria-label="主要セクション">
+<a href="#support">3つのサポート</a>
+<a href="#recovery">営業再開実績</a>
+<a href="#pricing">料金プラン</a>
+<a href="#flow">ご利用の流れ</a>
+<a href="#operator">運営者情報</a>
+<a href="#faq">よくあるご質問</a>
+<a href="#consult">ご相談</a>
+</nav>
+</header>
+
+<main>
+<section class="hero" id="top" tabindex="-1" aria-labelledby="hero-title" data-lp-block-id="bmw6x25dh6y97i">
+<div class="hero-art" aria-hidden="true">
+<img data-asset-id="b1_hero_top" class="asset-img hero-top" src="assets/h12421__b1_hero_top__v55891.png" width="1264" height="110" alt="" data-version-id="55891">
+<img data-asset-id="b1_hero_left" class="asset-img hero-left" src="assets/h12421__b1_hero_left__v55893.png" width="290" height="820" alt="" data-version-id="55893">
+<img data-asset-id="b1_hero_bottom_left" class="asset-img hero-bottom" src="assets/h12421__b1_hero_bottom_left.png" width="240" height="70" alt="">
+<img data-asset-id="b1_hero_right" class="asset-img hero-right" src="assets/h12421__b1_hero_right__v55892.png" width="244" height="890" alt="" data-version-id="55892">
+</div>
+<div class="hero-content">
+<p class="hero-tag">実被害からの復旧実績に基づくWebサイト保守</p>
+<h1 id="hero-title">予期せぬトラブルや攻撃から<br>サイトを守り、<br>日々の保守・運用の手間を<br>まるごと解消します</h1>
+<p class="hero-description">専門知識がなくても安心。セキュリティ対策からバックアップ、<br>日々のスパム対応まで、事業主・制作者と同じ目線に立って<br>サイトの安全を支えます。</p>
+<a class="cta" href="#support">
+サービス内容と実績を見る
+<svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+</a>
+<p class="hero-note">※積極的な大量募集は行わず、事前の打ち合わせで双方の意向を確認したサイトのみ<br>丁寧にお引き受けしています。</p>
+</div>
+</section>
+
+<section class="worries" id="worries" tabindex="-1" aria-labelledby="worries-title" data-lp-block-id="bmw6x25djwmjfh">
+<div class="container">
+<h2 class="center" id="worries-title">ホームページの運用や管理で、<br><span class="blue">このようなお困りごとはありませんか？</span></h2>
+<p class="lead center">サイトを作ったあとの管理やセキュリティは、専門知識がないと<br>負担に感じてしまうのが自然なことです。</p>
+<div class="worry-grid">
+<article class="worry">
+<span class="icon-bg"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg></span>
+<p>問い合わせフォームに<br>連日スパムが届き、<br>削除や確認の作業に<br>追われている</p>
+</article>
+<article class="worry">
+<span class="icon-bg mint"><svg class="icon" aria-hidden="true"><use href="#i-gear"></use></svg></span>
+<p>セキュリティやシステム<br>の更新通知が出ている<br>が、不具合が怖くて<br>放置している</p>
+</article>
+<article class="worry">
+<span class="icon-bg"><svg class="icon" aria-hidden="true"><use href="#i-database"></use></svg></span>
+<p>データのバックアップ<br>を定期的に取れておらず、<br>万が一のデータ消失が<br>心配</p>
+</article>
+<article class="worry">
+<span class="icon-bg mint"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></span>
+<p>不正アクセスや改ざんへの<br>備えが必要だと感じつつ、<br>何から手をつければいいか<br>分からない</p>
+</article>
+<article class="worry">
+<span class="icon-bg"><svg class="icon" aria-hidden="true"><use href="#i-yen"></use></svg></span>
+<p>大手の保守会社に依頼すると<br>費用が高額になりそうで、<br>気軽に相談できる窓口がない</p>
+</article>
+</div>
+</div>
+</section>
+
+<section class="risk" id="risk" tabindex="-1" aria-labelledby="risk-title" data-lp-block-id="bmw6x25dj88d6j">
+<div class="container">
+<p class="tag">知っておきたいリスク</p>
+<h2 class="center" id="risk-title">対策を後回しにすることで生じる、<br><span class="blue">予期せぬトラブルと復旧の負担</span></h2>
+<div class="copy">
+<p>ホームページの更新やセキュリティ対策を後回しにしていると、知らず知らずのうちに脆弱性が生まれ、第三者による不正アクセスやサイト改ざんのリスクが高まります。また、万が一データが消失してしまった場合、事前のバックアップ体制が整っていなければ、元の状態へ戻すことは極めて困難です。</p>
+<p>トラブルが起きてから対処しようとすると、事業活動の停止や顧客対応、原因究明と復旧作業に多大な時間と費用がかかってしまうケースが少なくありません。大切なサイトと事業の信用を守るためには、問題が発生する前の備えが重要です。</p>
+</div>
+<img data-asset-id="b1_risk_laptop" class="asset-img risk-photo" src="assets/h12421__b1_risk_laptop.png" width="649" height="489" alt="「このサイトは改ざんされています」と警告が表示されたノートパソコン">
+</div>
+</section>
+
+<section class="stance" id="stance" tabindex="-1" aria-labelledby="stance-title" data-lp-block-id="bmw6x25dj2m3v4">
+<div class="side-art" aria-hidden="true">
+<img data-asset-id="b1_stance_left" class="asset-img left" src="assets/h12421__b1_stance_left.png" width="175" height="562" alt="">
+<img data-asset-id="b1_stance_right" class="asset-img right" src="assets/h12421__b1_stance_right.png" width="176" height="562" alt="">
+</div>
+<div class="container">
+<p class="tag">私たちの姿勢</p>
+<h2 class="center" id="stance-title">事業主・制作者と同じ目線に立ち、<br><span class="blue">本業に専念できる環境をお支えします</span></h2>
+<div class="copy">
+<p>私たちは、単にシステム的な監視作業を行うだけではありません。<br>自社サイトやクライアント様のサイトで実際にサイバー攻撃と向き合い、<br>営業再開まで導いた現場の実体験があるからこそ、事業主様や制作者様が<br>抱える不安や日々の業務負担が痛いほど分かります。</p>
+<p>専門的なセキュリティ対策や煩雑な保守作業は、すべて私たちが引き受けます。<br>「いつかトラブルが起きるかもしれない」という見えない不安から解放され、<br>安心して本来のビジネスやお客様への対応に力を注げるよう、親身にお手伝いします。</p>
+</div>
+</div>
+</section>
+
+<section class="support" id="support" tabindex="-1" aria-labelledby="support-title" data-lp-block-id="bmw6x25djh7uy2">
+<div class="container">
+<h2 class="center" id="support-title">サイトの安全と安定運用を支える<span class="blue">3つのサポート</span></h2>
+<p class="lead center">現場の実務に寄り添い、日々のストレスとリスクを軽減します。</p>
+<div class="three-grid">
+<article class="support-card">
+<span class="icon-bg"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"></use></svg></span>
+<h3>不正アクセス・<br>サイバー攻撃への事前対策</h3>
+<p>脆弱性を放置せず、悪意ある第三者からの攻撃やサイト改ざんを未然に防ぐための適切なセキュリティ対策を講じます。</p>
+</article>
+<article class="support-card">
+<span class="icon-bg mint"><svg class="icon" aria-hidden="true"><use href="#i-cloud"></use></svg></span>
+<h3>定期的なデータ<br>バックアップ体制の確保</h3>
+<p>予期せぬサーバー障害やトラブルに備えてデータを定期的に保護。万が一の際にも事業を早期に継続できる体制を整えます。</p>
+</article>
+<article class="support-card">
+<span class="icon-bg"><svg class="icon" aria-hidden="true"><use href="#i-mail-gear"></use></svg></span>
+<h3>問い合わせスパム対策と<br>日々の更新支援</h3>
+<p>連日届く迷惑なスパムメールへの対策を実施。さらにサイトの運用・更新作業の負担も軽減し、本業に集中できる時間を増やします。</p>
+</article>
+</div>
+</div>
+</section>
+
+<section class="audience" id="audience" tabindex="-1" aria-labelledby="audience-title" data-lp-block-id="bmw6x25djiq41g">
+<div class="container">
+<h2 class="center title-line" id="audience-title">このような事業者様・制作者様に<br>おすすめです</h2>
+<p class="lead center">サイトを作ることはできても、その後の安全な維持管理に不安がある方に適しています。</p>
+<ul class="checklist">
+<li>
+<span class="check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+<p>自社サイトの制作は行ったものの、セキュリティやサーバー周りの保守知識がない</p>
+</li>
+<li>
+<span class="check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+<p>問い合わせフォームに届くスパムの確認や削除作業に、日々時間を取られている</p>
+</li>
+<li>
+<span class="check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+<p>正しいバックアップ手順が分からず、設定や更新を後回しにしてしまっている</p>
+</li>
+<li>
+<span class="check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+<p>サイバー攻撃やデータ消失による事業停止を避けるため、信頼できる相談先を確保したい</p>
+</li>
+<li>
+<span class="check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+<p>大規模なシステム会社ではなく、実務の現場目線で親身に対応してくれる保守先を探している</p>
+</li>
+</ul>
+</div>
+</section>
+
+<section class="recovery" id="recovery" tabindex="-1" aria-labelledby="recovery-title" data-lp-block-id="bmw6x25djxtupb">
+<img data-asset-id="b1_recovery_photo" class="asset-img recovery-photo" src="assets/h12421__b1_recovery_photo.png" width="294" height="620" alt="ノートパソコンと安全を示す盾と鍵のイメージ">
+<div class="container">
+<p class="tag">実体験に基づく確かな技術</p>
+<h2 id="recovery-title">サイバー攻撃被害からの<br>営業再開実績</h2>
+<div class="copy">
+<p>私たちは、机上の理論やマニュアル通りの監視にとどまらず、<br>現場での実践的なトラブル復旧実績を持っています。</p>
+<p>実際にサイバー攻撃の被害を受けたクライアント様のWebサイト、<br>および自社で運営する複数のWebサイトにおいて、迅速な原因究明と<br>改ざん箇所の特定、セキュリティの再構築を行い、安全な営業再開まで導きました。<br>「攻撃を受けた際に何が起きるか」「どのように立て直し、再発を防ぐか」を<br>肌で知っているからこそ、トラブルを未然に防ぐ実効性の高い保守と、<br>万が一の際にも落ち着いた対応を提供できます。</p>
+</div>
+<ul class="checklist">
+<li>
+<span class="check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+<p>被害を受けたクライアントサイトの営業再開支援実績</p>
+</li>
+<li>
+<span class="check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+<p>攻撃を受けた自社複数サイトの営業再開・再発防止実績</p>
+</li>
+</ul>
+</div>
+</section>
+
+<section class="pricing" id="pricing" tabindex="-1" aria-labelledby="pricing-title" data-lp-block-id="bmw6x25dj4xat2">
+<div class="container">
+<h2 class="center title-line" id="pricing-title">明瞭な料金プラン</h2>
+<p class="lead center">必要な基本サポートを、分かりやすい単一プランでご提供します。</p>
+<div class="plan panel">
+<h3>運用・保守サポートプラン</h3>
+<div class="plan-main">
+<div class="price">
+<p class="price-label"><b>1</b>サイト</p>
+<p><strong>8,500</strong><span class="yen">円</span> <small>（税込）</small></p>
+</div>
+<ul class="plan-list">
+<li>
+<span class="check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+<span>サポート対象：1サイト</span>
+</li>
+<li>
+<span class="check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+<span><strong>提供内容：</strong>不正アクセス・攻撃対策、<br>定期データバックアップ、問い合わせスパム対策、更新作業支援、問題発生後7日以内の連絡受付</span>
+</li>
+</ul>
+</div>
+<div class="payments">
+<span class="payment-title">お支払い方法</span>
+<span class="payment-stripe">
+<img data-asset-id="b1_stripe_logo" class="asset-img" src="assets/h12421__b1_stripe_logo.png" width="146" height="59" alt="stripe">
+</span>
+<span class="card-brands">
+<img data-asset-id="b1_visa_logo" class="asset-img" src="assets/h12421__b1_visa_logo.png" width="74" height="49" alt="VISA">
+<img data-asset-id="b1_mastercard_logo" class="asset-img" src="assets/h12421__b1_mastercard_logo.png" width="67" height="54" alt="Mastercard">
+<img data-asset-id="b1_jcb_logo" class="asset-img" src="assets/h12421__b1_jcb_logo.png" width="67" height="55" alt="JCB">
+</span>
+<span class="bank">
+<svg class="icon" aria-hidden="true"><use href="#i-bank"></use></svg>
+銀行振込
+</span>
+</div>
+</div>
+<p class="note">※課金周期の詳細（月額等）や初期費用の有無、提供条件の詳細につきましては、決済前後のご案内および打ち合わせにて明示いたします。</p>
+</div>
+</section>
+
+<section class="flow" id="flow" tabindex="-1" aria-labelledby="flow-title" data-lp-block-id="bmw6x25dj90psq">
+<div class="container">
+<h2 class="center title-line" id="flow-title">ご利用開始までの流れ</h2>
+<p class="lead center">決済後にお打ち合わせを行い、双方の条件が合致した場合のみ契約に進む安心のフローです。</p>
+<div class="three-grid steps">
+<article class="step panel">
+<span class="step-number">STEP<b>1</b></span>
+<svg class="icon" aria-hidden="true"><use href="#i-card"></use></svg>
+<h3>お申し込み・決済</h3>
+<p>Stripeによるクレジットカード決済、または銀行振込にてお支払いいただきます。</p>
+</article>
+<article class="step panel">
+<span class="step-number">STEP<b>2</b></span>
+<svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg>
+<h3>事前打ち合わせ</h3>
+<p>サイトの現状、お困りごとの内容、ご希望のサポート範囲について双方の意向を丁寧にすり合わせます。</p>
+</article>
+<article class="step panel">
+<span class="step-number">STEP<b>3</b></span>
+<svg class="icon" aria-hidden="true"><use href="#i-document"></use></svg>
+<h3>ご契約・サポート開始</h3>
+<p>打ち合わせの内容に基づき、双方の条件が合意に至った場合のみ正式な契約を結び、保守運用を開始します。</p>
+</article>
+</div>
+<div class="notice">
+<span class="notice-mark" aria-hidden="true">!</span>
+<p>※積極的な大量受注は行っておりません。サイトの環境や状態を事前に確認し、<br>責任を持ってお引き受けできると判断した場合にのみ契約へと進みます。</p>
+</div>
+</div>
+</section>
+
+<section class="aftercare" id="aftercare" tabindex="-1" aria-labelledby="aftercare-title" data-lp-block-id="bmw6x25djm9dug">
+<div class="container">
+<h2 class="center title-line" id="aftercare-title">ご契約後の安心サポート体制</h2>
+<p class="lead center">万が一のトラブルにも、落ち着いて対処できるよう窓口を整えています。</p>
+<div class="aftercare-panel panel">
+<div class="aftercare-main">
+<span class="icon-bg headset">
+<svg class="icon" aria-hidden="true"><use href="#i-headset"></use></svg>
+</span>
+<div>
+<p>サイトの運用中に何らかの問題や不具合が発生した場合、<br>問題の発生後 <strong class="orange">7日以内まで</strong>ご連絡を受け付ける体制を整えています。</p>
+<p>「サイトの表示がおかしい」「更新後にエラーが出た」など、<br>異変を感じた際にも一人で抱え込まず、すぐにご相談いただけます。<br>トラブルの状況を伺い、早期の解決に向けて適切に対応いたします。</p>
+</div>
+</div>
+<div class="notice">
+<span class="notice-mark" aria-hidden="true">!</span>
+<p>※迅速な原因特定と対応のため、不具合やトラブルにお気づきの際はお早めにお知らせください。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="operator" id="operator" tabindex="-1" aria-labelledby="operator-title" data-lp-block-id="bmw6x25djwbq5x">
+<img data-asset-id="b1_operator_plant" class="asset-img operator-plant" src="assets/h12421__b1_operator_plant.png" width="138" height="484" alt="">
+<div class="container">
+<h2 class="center title-line" id="operator-title">運営者情報</h2>
+<p class="lead center">安心してご利用いただけるよう、<br>運営元の情報を公開しています。</p>
+<dl class="operator-table">
+<div class="operator-row">
+<dt>屋号・運営元</dt>
+<dd>Prompt Creator（ユキコズデザイン）</dd>
+</div>
+<div class="operator-row">
+<dt>お問い合わせ窓口</dt>
+<dd>
+<a href="https://prompt-creator.jp/tokuteitorihiki/" target="_blank" rel="noopener noreferrer">https://prompt-creator.jp/contact<svg class="icon external" aria-hidden="true"><use href="#i-external"></use></svg></a>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+
+<section class="faq" id="faq" tabindex="-1" aria-labelledby="faq-title" data-lp-block-id="bmw6x25dly0n52">
+<img data-asset-id="b1_faq_plant" class="asset-img faq-plant" src="assets/h12421__b1_faq_plant.png" width="78" height="310" alt="">
+<div class="container">
+<h2 class="center title-line" id="faq-title">よくあるご質問</h2>
+<p class="lead center">ご検討中の方からいただく主な疑問にお答えします。</p>
+<div class="faq-list">
+<article class="faq-item">
+<h3><span class="qa-label">Q</span><span class="qa-copy">お支払い方法には何がありますか？</span></h3>
+<p><span class="qa-label answer">A</span><span class="qa-copy">クレジットカード決済（Stripe対応）および銀行振込に対応しております。</span></p>
+</article>
+<article class="faq-item">
+<h3><span class="qa-label">Q</span><span class="qa-copy">申し込み後の流れを教えてください。</span></h3>
+<p><span class="qa-label answer">A</span><span class="qa-copy">決済完了後にお打ち合わせの場を設けております。サイトの現在の状況やご要望を丁寧に確認し、双方の条件が合致した場合に正式なご契約・保守開始となります。</span></p>
+</article>
+<article class="faq-item">
+<h3><span class="qa-label">Q</span><span class="qa-copy">打ち合わせで条件が合わなかった場合はどうなりますか？</span></h3>
+<p><span class="qa-label answer">A</span><span class="qa-copy">サイトの環境やご要望を確認した結果、サポートのご提供が難しいと双方が判断した場合の返金やキャンセル等の取り扱いについては、事前のお問い合わせまたは打ち合わせ時に個別にご案内いたします。</span></p>
+</article>
+<article class="faq-item">
+<h3><span class="qa-label">Q</span><span class="qa-copy">トラブルが起きた際はいつまで連絡できますか？</span></h3>
+<p><span class="qa-label answer">A</span><span class="qa-copy">ご契約後に問題が発生した場合、トラブルの発生後7日以内までご連絡を受け付けております。状況を確認し、必要な対応を進めます。</span></p>
+</article>
+</div>
+</div>
+</section>
+
+<section class="consult" id="consult" tabindex="-1" aria-labelledby="consult-title" data-lp-block-id="bmw6x25dlretnb">
+<img data-asset-id="b1_consult_plant" class="asset-img consult-plant" src="assets/h12421__b1_consult_plant.png" width="155" height="249" alt="">
+<img data-asset-id="b1_consult_laptop" class="asset-img consult-laptop" src="assets/h12421__b1_consult_laptop.png" width="254" height="245" alt="">
+<div class="container">
+<h2 class="center title-line" id="consult-title">Webサイトの保守・セキュリティに関するご相談</h2>
+<p class="lead center">現状の課題やサイトの状態について、事前のご相談を承っております。</p>
+<div class="consult-grid">
+<p class="consult-copy">「自社のサイト環境で対応できるか事前に確認したい」<br>「まずは現在のセキュリティの不安について相談したい」<br>という事業者様に向けて、個別のご相談窓口を設けております。<br>一人ひとりのサイト状況を慎重に確認するため、<br>ご相談は有料にて対応させていただいております。</p>
+<div class="consult-info">
+<div class="consult-row">
+<span class="icon-bg"><svg class="icon" aria-hidden="true"><use href="#i-yen"></use></svg></span>
+<span class="consult-label">個別相談料金</span>
+<span class="consult-value consult-price"><small>30分</small> 2,000<small>円</small></span>
+</div>
+<div class="consult-row">
+<span class="icon-bg"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg></span>
+<span class="consult-label">お問い合わせ先</span>
+<span class="consult-value">
+<a href="https://prompt-creator.jp/contact" target="_blank" rel="noopener noreferrer">https://prompt-creator.jp/contact<svg class="icon external" aria-hidden="true"><use href="#i-external"></use></svg></a>
+</span>
+</div>
+<div class="consult-row">
+<span class="icon-bg"><svg class="icon" aria-hidden="true"><use href="#i-card"></use></svg></span>
+<span class="consult-label">お支払い方法</span>
+<span class="consult-value">クレジットカード決済（Stripe対応）・銀行振込</span>
+</div>
+</div>
+</div>
+<a class="cta" href="https://prompt-creator.jp/contact" target="_blank" rel="noopener noreferrer">
+<svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg>
+<span>お問い合わせ・事前相談はこちら</span>
+<svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg>
+</a>
+<p class="note">※現在、新規の積極的な大量募集は行っておりません。サイトの状況やお困りごとの内容を伺い、<br>対応可能かどうかを個別に確認させていただきます。</p>
+</div>
+</section>
+</main>
+
+<nav class="mobile-menu" id="mobile-menu" aria-label="モバイル用主要セクション" hidden="" data-lp-block-id="bmw6x25dled2kh">
+<a href="#top">ページの先頭へ</a>
+<a href="#support">3つのサポート</a>
+<a href="#recovery">営業再開実績</a>
+<a href="#pricing">料金プラン</a>
+<a href="#flow">ご利用の流れ</a>
+<a href="#operator">運営者情報</a>
+<a href="#faq">よくあるご質問</a>
+<a href="#consult">ご相談</a>
+</nav>
+
+<button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu" data-lp-block-id="bmw6x25dlalzw5">
+<svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+<span>メニュー</span>
+</button>
+
+<script>
+(() => {
+  const header = document.querySelector('.site-header');
+  const button = document.querySelector('.menu-button');
+  const menu = document.getElementById('mobile-menu');
+  const label = button.querySelector('span');
+  const symbol = button.querySelector('use');
+  const desktop = matchMedia('(min-width:1100px)');
+
+  function closeMenu(returnFocus = false) {
+    menu.hidden = true;
+    button.setAttribute('aria-expanded', 'false');
+    label.textContent = 'メニュー';
+    symbol.setAttribute('href', '#i-menu');
+    if (returnFocus && !desktop.matches) button.focus();
+  }
+
+  function updateHeader() {
+    document.documentElement.style.setProperty(
+      '--header-h',
+      desktop.matches ? header.getBoundingClientRect().height + 'px' : '0px'
+    );
+  }
+
+  button.addEventListener('click', () => {
+    if (!menu.hidden) {
+      closeMenu(true);
+      return;
+    }
+    menu.hidden = false;
+    button.setAttribute('aria-expanded', 'true');
+    label.textContent = '閉じる';
+    symbol.setAttribute('href', '#i-close');
+    menu.querySelector('a').focus();
+  });
+
+  document.addEventListener('pointerdown', e => {
+    if (!menu.hidden && !menu.contains(e.target) && !button.contains(e.target)) {
+      closeMenu(menu.contains(document.activeElement));
+    }
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !menu.hidden) {
+      e.preventDefault();
+      closeMenu(true);
+    }
+  });
+
+  document.addEventListener('focusin', e => {
+    if (!menu.hidden && !menu.contains(e.target) && !button.contains(e.target)) {
+      closeMenu();
+    }
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', () => {
+      const target = document.getElementById(link.getAttribute('href').slice(1));
+      if (!target) return;
+      closeMenu();
+      // 標準アンカーの移動・ハッシュ更新は妨げず、移動先へフォーカスを渡す。
+      setTimeout(() => target.focus({preventScroll: true}), 0);
+    });
+  });
+
+  function changeMode() {
+    const active = document.activeElement;
+    const mobileFocused = menu.contains(active) || active === button;
+    const desktopFocused = header.contains(active);
+
+    closeMenu();
+    updateHeader();
+
+    if (desktop.matches && mobileFocused) {
+      header.querySelector('a').focus({preventScroll: true});
+    }
+    if (!desktop.matches && desktopFocused) {
+      button.focus({preventScroll: true});
+    }
+  }
+
+  desktop.addEventListener('change', changeMode);
+
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(updateHeader).observe(header);
+  }
+
+  window.addEventListener('resize', updateHeader);
+
+  if (document.fonts) {
+    document.fonts.ready.then(updateHeader);
+  }
+
+  updateHeader();
+})();
+</script>
+
+</body></html>
